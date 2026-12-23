@@ -33,7 +33,7 @@ subprojects {
     apply(plugin = "com.lagradost.cloudstream3.gradle")
 
     extensions.getByName<CloudstreamExtension>("cloudstream").apply {
-        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "mustangandselly777/cloudstream-aniworld")
+        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "mustangandselly777/aniworld-deutsch")
     }
     extensions.getByName<BaseExtension>("android").apply {
         namespace = "com.cansubscriptions.aniworld"
