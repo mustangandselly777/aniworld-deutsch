@@ -2,5 +2,5 @@
   "name": "AniWorld CloudStream",
   "description": "Aniworld von Phisher für CloudStream",
   "manifestVersion": 1,
-  "pluginLists": ["https://raw.githubusercontent.com/cansubscriptions1-art/cloudstream-aniworld/main/aniworld-plugins.json"]
+  "pluginLists": ["https://raw.githubusercontent.com/mustangandselly777/cloudstream-aniworld/main/aniworld-plugins.json"]
 }
