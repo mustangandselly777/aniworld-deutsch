@@ -1,0 +1,8 @@
+{
+  "name": "AnimeToast",
+  "description": "AnimeToast für CloudStream mit Ger Dub und Ger Sub",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/cansubscriptions1-art/cloudstream-aniworld/main/animetoast/plugins.json"
+  ]
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "iconUrl": "https://www.google.com/s2/favicons?domain=animetoast.cc&sz=%size%",
+    "fileHash": "sha256-e779595262c7f0ac17af04ae76957c0d7ba9c6ff50e033e28a58b5d6b0922191",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/dcenhance/dcext",
+    "fileSize": 30832,
+    "status": 1,
+    "language": "de",
+    "authors": ["DC Enhancements"],
+    "tvTypes": ["Anime", "AnimeMovie"],
+    "version": 1,
+    "versionCode": 1,
+    "versionInt": 1,
+    "internalName": "AnimeToastProvider",
+    "description": "Deutscher Anime-Katalog mit Ger Dub und Ger Sub.",
+    "url": "https://raw.githubusercontent.com/dcenhance/dcext/87a9e0b6b8d211425c0bba0253c18626c2b518c8/plugins/AnimeToastProvider.cs3",
+    "name": "AnimeToast",
+    "sha256": "e779595262c7f0ac17af04ae76957c0d7ba9c6ff50e033e28a58b5d6b0922191"
+  }
+]
