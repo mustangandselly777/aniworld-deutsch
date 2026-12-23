@@ -35,11 +35,15 @@ jobs:
           cp AniworldAudioFix/build/*.cs3 publish/
           cp build/plugins.json publish/plugins.json
           cd publish
-          git init
-          git checkout -b builds
+          git init -b builds
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add .
-          git commit -m "Build $GITHUB_SHA"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin builds
+          if git ls-remote --exit-code origin refs/heads/builds >/dev/null; then
+            git fetch --depth=1 origin builds
+            git reset --mixed FETCH_HEAD
+          fi
+          git add .
+          git diff --cached --quiet && exit 0
+          git commit -m "Build $GITHUB_SHA"
+          git push origin builds

@@ -51,16 +51,6 @@ class VoeAudioFixExtractor : ExtractorApi() {
             )
         }
 
-        // MP4 is a fallback. It normally contains muxed audio and is useful if
-        // an old player cannot load the HLS master.
-        data.directAccessUrl?.let { mp4 ->
-            callback(
-                newExtractorLink(name, "$name MP4", mp4, ExtractorLinkType.VIDEO) {
-                    this.referer = response.url
-                    this.quality = Qualities.Unknown.value
-                }
-            )
-        }
     }
 
     private fun originOf(url: String): String =
@@ -84,7 +74,5 @@ class VoeAudioFixExtractor : ExtractorApi() {
     @Serializable
     private data class VoeData(
         @JsonProperty("source") @SerialName("source") val source: String? = null,
-        @JsonProperty("direct_access_url") @SerialName("direct_access_url")
-        val directAccessUrl: String? = null,
     )
 }
