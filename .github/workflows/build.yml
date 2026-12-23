@@ -1,0 +1,45 @@
+name: Build CloudStream plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudstream-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Build plugin and index
+        run: |
+          chmod +x gradlew
+          ./gradlew make makePluginsJson
+      - name: Publish builds branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir publish
+          cp AniworldAudioFix/build/*.cs3 publish/
+          cp build/plugins.json publish/plugins.json
+          cd publish
+          git init
+          git checkout -b builds
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add .
+          git commit -m "Build $GITHUB_SHA"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin builds
