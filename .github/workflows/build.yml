@@ -25,7 +25,12 @@ jobs:
       - name: Build plugin and index
         run: |
           chmod +x gradlew
-          ./gradlew make makePluginsJson
+          if ! ./gradlew --console=plain make makePluginsJson > "$RUNNER_TEMP/gradle-build.log" 2>&1; then
+            tail -80 "$RUNNER_TEMP/gradle-build.log"
+            error=$(awk '/^\* What went wrong:/{getline; print; exit}' "$RUNNER_TEMP/gradle-build.log")
+            printf '::error::%s\n' "${error:-Gradle build failed}"
+            exit 1
+          fi
       - name: Publish builds branch
         env:
           GH_TOKEN: ${{ github.token }}
