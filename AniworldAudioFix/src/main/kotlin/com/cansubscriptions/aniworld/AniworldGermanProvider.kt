@@ -1,4 +1,4 @@
-package com.cansubscriptions.aniworld
+package com.mustangandselly777.aniworld
 
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.ExtractorLink

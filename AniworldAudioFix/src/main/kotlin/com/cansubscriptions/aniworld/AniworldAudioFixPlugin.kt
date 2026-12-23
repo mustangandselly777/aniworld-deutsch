@@ -1,4 +1,4 @@
-package com.cansubscriptions.aniworld
+package com.mustangandselly777.aniworld
 
 import com.lagradost.cloudstream3.plugins.BasePlugin
 import com.lagradost.cloudstream3.plugins.CloudstreamPlugin

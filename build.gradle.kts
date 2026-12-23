@@ -36,7 +36,7 @@ subprojects {
         setRepo(System.getenv("GITHUB_REPOSITORY") ?: "mustangandselly777/aniworld-deutsch")
     }
     extensions.getByName<BaseExtension>("android").apply {
-        namespace = "com.cansubscriptions.aniworld"
+        namespace = "com.mustangandselly777.aniworld"
         defaultConfig {
             minSdk = 21
             compileSdkVersion(35)
