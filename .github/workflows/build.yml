@@ -22,7 +22,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - name: Build plugin and index
         run: |
           chmod +x gradlew
