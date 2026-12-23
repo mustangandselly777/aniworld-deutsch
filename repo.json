@@ -1,0 +1,6 @@
+{
+  "name": "AniWorld CloudStream",
+  "description": "CloudStream Erweiterungen mit AniWorld",
+  "manifestVersion": 1,
+  "pluginLists": ["https://raw.githubusercontent.com/dcenhance/dcext/main/plugins.json"]
+}
